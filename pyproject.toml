@@ -1,0 +1,14 @@
+[project]
+name = "ComfyUI-Lumina-DiMOO"
+description = "ComfyUI wrapper nodes for Lumina-DiMOO. Please see the README for model weight download instructions."
+version = "1.0.2"
+license = {text = "Apache Software License 2.0"}
+dependencies  = []
+
+[project.urls]
+Repository = "https://github.com/L-Hugh/ComfyUI-Lumina-DiMOO"
+
+[tool.comfy]
+PublisherId = "alpha-vllm"
+DisplayName = "ComfyUI-Lumina-DiMOO"
+Icon = "https://raw.githubusercontent.com/Alpha-VLLM/Lumina-DiMOO/main/assets/Lumina-DiMOO.png" 

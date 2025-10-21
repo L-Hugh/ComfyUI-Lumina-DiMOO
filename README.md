@@ -4,30 +4,23 @@ A set of **ComfyUI custom nodes** that wrap the official **[Alpha-VLLM/Lumina-Di
 
 ## Installation
 
-### A) Install via ComfyUI-Manager — *not in the catalog yet*
-
-This repo isn’t in the Manager catalog yet. Please use **Install from URL**:
+### A) Install via ComfyUI-Manager
 
 1. Open ComfyUI → **Manager**.
-2. Click **Install from URL** and paste:
-```
-https://github.com/L-Hugh/ComfyUI-Lumina-DiMOO.git
-````
-3. Click **Install**, then **restart ComfyUI**.
+2. In **Custom Nodes Manager**, search for **ComfyUI-Lumina-DiMOO**.
+3. Click **Install**, then **Restart** ComfyUI.
 
 ### B) Manual install
 
 ```bash
-# Replace with your ComfyUI root
-COMFY_ROOT=~/ComfyUI
-
-cd "$COMFY_ROOT/custom_nodes"
+# Replace /path/to/ComfyUI with your real path
+cd /path/to/ComfyUI/custom_nodes
 git clone https://github.com/L-Hugh/ComfyUI-Lumina-DiMOO.git
 cd ComfyUI-Lumina-DiMOO
 
 # Install Python deps (install the right PyTorch first!)
 pip install -r requirements.txt
-````
+```
 
 > After installation, **restart ComfyUI**.
 
@@ -37,8 +30,8 @@ pip install -r requirements.txt
 Download the full Lumina-DiMOO snapshot (including the `vqvae/` subfolder) to your **ComfyUI/models** directory:
 
 ```bash
-mkdir -p "$COMFY_ROOT/models/lumina_dimoo"
-hf download Alpha-VLLM/Lumina-DiMOO --local-dir "$COMFY_ROOT/models/lumina_dimoo"
+# Replace /path/to/ComfyUI with your real path
+hf download Alpha-VLLM/Lumina-DiMOO --local-dir "/path/to/ComfyUI/models/lumina_dimoo"
 ```
 
 
@@ -50,5 +43,4 @@ This repo ships example workflows under:
 custom_nodes/ComfyUI-Lumina-DiMOO/example_workflows/
 ```
 
-Open ComfyUI → **Workflow → Browse Templates** (restart after installing).
-If your build doesn’t show template cards, use **Workflow → Load** and select the JSON files directly.
+Open ComfyUI → Templates. In the left sidebar, under EXTENSIONS, select ComfyUI-Lumina-DiMOO to view the templates (restart ComfyUI after installing).
