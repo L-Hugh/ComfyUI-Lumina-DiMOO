@@ -1,0 +1,494 @@
+{
+    "id": "57489da4-c9c5-487a-a081-fc387f1d8aec",
+    "revision": 0,
+    "last_node_id": 9,
+    "last_link_id": 12,
+    "nodes": [
+        {
+            "id": 7,
+            "type": "VQDecode",
+            "pos": [
+                1521.2225432273488,
+                355.55190157107535
+            ],
+            "size": [
+                140,
+                46
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+                {
+                    "localized_name": "vq_tokens",
+                    "name": "vq_tokens",
+                    "type": "VQ_TOKENS",
+                    "link": 7
+                },
+                {
+                    "localized_name": "vqvae",
+                    "name": "vqvae",
+                    "type": "LUMINA_VQ",
+                    "link": 3
+                }
+            ],
+            "outputs": [
+                {
+                    "localized_name": "image",
+                    "name": "image",
+                    "type": "IMAGE",
+                    "links": [
+                        12
+                    ]
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "VQDecode"
+            },
+            "widgets_values": []
+        },
+        {
+            "id": 5,
+            "type": "PromptBuilder",
+            "pos": [
+                787.4437125687208,
+                264.30774268767516
+            ],
+            "size": [
+                351.6337296570957,
+                175.15242775855296
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+                {
+                    "localized_name": "tokenizer",
+                    "name": "tokenizer",
+                    "type": "LUMINA_TOKENIZER",
+                    "link": 1
+                },
+                {
+                    "localized_name": "prompt",
+                    "name": "prompt",
+                    "type": "STRING",
+                    "widget": {
+                        "name": "prompt"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "task",
+                    "name": "task",
+                    "type": "COMBO",
+                    "widget": {
+                        "name": "task"
+                    },
+                    "link": null
+                }
+            ],
+            "outputs": [
+                {
+                    "localized_name": "text_tokens",
+                    "name": "text_tokens",
+                    "type": "LUMINA_TEXTTOKENS",
+                    "links": [
+                        11
+                    ]
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "PromptBuilder"
+            },
+            "widgets_values": [
+                "A functional wooden printer stand. Nestled next to a brick wall in a bustling city street, it stands firm as pedestrians hustle by, illuminated by the warm glow of vintage street lamps.",
+                "depth_control"
+            ]
+        },
+        {
+            "id": 6,
+            "type": "Generator_I2I",
+            "pos": [
+                1189.077962554472,
+                271.59410025222047
+            ],
+            "size": [
+                270,
+                170
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+                {
+                    "localized_name": "model",
+                    "name": "model",
+                    "type": "LUMINA_MODEL",
+                    "link": 2
+                },
+                {
+                    "localized_name": "image_tokens",
+                    "name": "image_tokens",
+                    "type": "LUMINA_IMAGETOKENS_I2I",
+                    "link": 10
+                },
+                {
+                    "localized_name": "text_tokens",
+                    "name": "text_tokens",
+                    "type": "LUMINA_TEXTTOKENS",
+                    "link": 11
+                },
+                {
+                    "localized_name": "timesteps",
+                    "name": "timesteps",
+                    "type": "INT",
+                    "widget": {
+                        "name": "timesteps"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "cfg_scale",
+                    "name": "cfg_scale",
+                    "type": "FLOAT",
+                    "widget": {
+                        "name": "cfg_scale"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "cfg_img",
+                    "name": "cfg_img",
+                    "type": "FLOAT",
+                    "widget": {
+                        "name": "cfg_img"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "temperature",
+                    "name": "temperature",
+                    "type": "FLOAT",
+                    "widget": {
+                        "name": "temperature"
+                    },
+                    "link": null
+                }
+            ],
+            "outputs": [
+                {
+                    "localized_name": "vq_tokens",
+                    "name": "vq_tokens",
+                    "type": "VQ_TOKENS",
+                    "links": [
+                        7
+                    ]
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "Generator_I2I"
+            },
+            "widgets_values": [
+                64,
+                2.5,
+                4,
+                1
+            ]
+        },
+        {
+            "id": 4,
+            "type": "ImageTokens_I2I",
+            "pos": [
+                873.9376820936761,
+                532.7059573487496
+            ],
+            "size": [
+                173.07421875,
+                66
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+                {
+                    "localized_name": "vqvae",
+                    "name": "vqvae",
+                    "type": "LUMINA_VQ",
+                    "link": 4
+                },
+                {
+                    "localized_name": "image",
+                    "name": "image",
+                    "type": "IMAGE",
+                    "link": 9
+                },
+                {
+                    "localized_name": "ref_image",
+                    "name": "ref_image",
+                    "shape": 7,
+                    "type": "IMAGE",
+                    "link": null
+                }
+            ],
+            "outputs": [
+                {
+                    "localized_name": "image_tokens",
+                    "name": "image_tokens",
+                    "type": "LUMINA_IMAGETOKENS_I2I",
+                    "links": [
+                        10
+                    ]
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "ImageTokens_I2I"
+            },
+            "widgets_values": []
+        },
+        {
+            "id": 1,
+            "type": "LoadImage",
+            "pos": [
+                458.6131332790604,
+                483.14791397762986
+            ],
+            "size": [
+                270,
+                314.00000000000006
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+                {
+                    "localized_name": "图像",
+                    "name": "image",
+                    "type": "COMBO",
+                    "widget": {
+                        "name": "image"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "选择文件上传",
+                    "name": "upload",
+                    "type": "IMAGEUPLOAD",
+                    "widget": {
+                        "name": "upload"
+                    },
+                    "link": null
+                }
+            ],
+            "outputs": [
+                {
+                    "localized_name": "图像",
+                    "name": "IMAGE",
+                    "type": "IMAGE",
+                    "links": [
+                        9
+                    ]
+                },
+                {
+                    "localized_name": "遮罩",
+                    "name": "MASK",
+                    "type": "MASK",
+                    "links": null
+                }
+            ],
+            "properties": {
+                "cnr_id": "comfy-core",
+                "ver": "0.3.65",
+                "Node name for S&R": "LoadImage"
+            },
+            "widgets_values": [
+                "example_2.jpg",
+                "image"
+            ]
+        },
+        {
+            "id": 8,
+            "type": "PreviewImage",
+            "pos": [
+                1368.6454307851122,
+                496.77945870344894
+            ],
+            "size": [
+                300.7015051757444,
+                291.328215164267
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+                {
+                    "localized_name": "图像",
+                    "name": "images",
+                    "type": "IMAGE",
+                    "link": 12
+                }
+            ],
+            "outputs": [],
+            "properties": {
+                "cnr_id": "comfy-core",
+                "ver": "0.3.65",
+                "Node name for S&R": "PreviewImage"
+            },
+            "widgets_values": []
+        },
+        {
+            "id": 3,
+            "type": "LoadModel",
+            "pos": [
+                465.2234017414879,
+                278.00103405717005
+            ],
+            "size": [
+                270,
+                146
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+                {
+                    "localized_name": "checkpoint",
+                    "name": "checkpoint",
+                    "type": "STRING",
+                    "widget": {
+                        "name": "checkpoint"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "vae_ckpt",
+                    "name": "vae_ckpt",
+                    "type": "STRING",
+                    "widget": {
+                        "name": "vae_ckpt"
+                    },
+                    "link": null
+                }
+            ],
+            "outputs": [
+                {
+                    "localized_name": "tokenizer",
+                    "name": "tokenizer",
+                    "type": "LUMINA_TOKENIZER",
+                    "links": [
+                        1
+                    ]
+                },
+                {
+                    "localized_name": "model",
+                    "name": "model",
+                    "type": "LUMINA_MODEL",
+                    "links": [
+                        2
+                    ]
+                },
+                {
+                    "localized_name": "vqvae",
+                    "name": "vqvae",
+                    "type": "LUMINA_VQ",
+                    "links": [
+                        3,
+                        4
+                    ]
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "LoadModel"
+            },
+            "widgets_values": [
+                "models/lumina_dimoo",
+                "models/lumina_dimoo"
+            ]
+        }
+    ],
+    "links": [
+        [
+            1,
+            3,
+            0,
+            5,
+            0,
+            "LUMINA_TOKENIZER"
+        ],
+        [
+            2,
+            3,
+            1,
+            6,
+            0,
+            "LUMINA_MODEL"
+        ],
+        [
+            3,
+            3,
+            2,
+            7,
+            1,
+            "LUMINA_VQ"
+        ],
+        [
+            4,
+            3,
+            2,
+            4,
+            0,
+            "LUMINA_VQ"
+        ],
+        [
+            7,
+            6,
+            0,
+            7,
+            0,
+            "VQ_TOKENS"
+        ],
+        [
+            9,
+            1,
+            0,
+            4,
+            1,
+            "IMAGE"
+        ],
+        [
+            10,
+            4,
+            0,
+            6,
+            1,
+            "LUMINA_IMAGETOKENS_I2I"
+        ],
+        [
+            11,
+            5,
+            0,
+            6,
+            2,
+            "LUMINA_TEXTTOKENS"
+        ],
+        [
+            12,
+            7,
+            0,
+            8,
+            0,
+            "IMAGE"
+        ]
+    ],
+    "groups": [],
+    "config": {},
+    "extra": {
+        "ds": {
+            "scale": 1.3540249100879675,
+            "offset": [
+                1.3314535834988064,
+                -209.39720351172517
+            ]
+        }
+    },
+    "version": 0.4
+}

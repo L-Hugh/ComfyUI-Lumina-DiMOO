@@ -1,0 +1,453 @@
+{
+    "id": "26047b94-0b6c-4276-9df4-b896ba14f392",
+    "revision": 0,
+    "last_node_id": 8,
+    "last_link_id": 12,
+    "nodes": [
+        {
+            "id": 5,
+            "type": "VQDecode",
+            "pos": [
+                1442.4660160730614,
+                262.7536557068978
+            ],
+            "size": [
+                140,
+                46
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+                {
+                    "localized_name": "vq_tokens",
+                    "name": "vq_tokens",
+                    "type": "VQ_TOKENS",
+                    "link": 7
+                },
+                {
+                    "localized_name": "vqvae",
+                    "name": "vqvae",
+                    "type": "LUMINA_VQ",
+                    "link": 3
+                }
+            ],
+            "outputs": [
+                {
+                    "localized_name": "image",
+                    "name": "image",
+                    "type": "IMAGE",
+                    "links": [
+                        8
+                    ]
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "VQDecode"
+            },
+            "widgets_values": []
+        },
+        {
+            "id": 4,
+            "type": "Generator_T2I",
+            "pos": [
+                1126.4296875,
+                264.08203125
+            ],
+            "size": [
+                270,
+                242
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+                {
+                    "localized_name": "model",
+                    "name": "model",
+                    "type": "LUMINA_MODEL",
+                    "link": 2
+                },
+                {
+                    "localized_name": "image_tokens",
+                    "name": "image_tokens",
+                    "type": "LUMINA_IMAGETOKENS_T2I",
+                    "link": 5
+                },
+                {
+                    "localized_name": "text_tokens",
+                    "name": "text_tokens",
+                    "type": "LUMINA_TEXTTOKENS",
+                    "link": 12
+                },
+                {
+                    "localized_name": "timesteps",
+                    "name": "timesteps",
+                    "type": "INT",
+                    "widget": {
+                        "name": "timesteps"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "cfg_scale",
+                    "name": "cfg_scale",
+                    "type": "FLOAT",
+                    "widget": {
+                        "name": "cfg_scale"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "temperature",
+                    "name": "temperature",
+                    "type": "FLOAT",
+                    "widget": {
+                        "name": "temperature"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "use_cache",
+                    "name": "use_cache",
+                    "shape": 7,
+                    "type": "BOOLEAN",
+                    "widget": {
+                        "name": "use_cache"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "cache_ratio",
+                    "name": "cache_ratio",
+                    "shape": 7,
+                    "type": "FLOAT",
+                    "widget": {
+                        "name": "cache_ratio"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "warmup_ratio",
+                    "name": "warmup_ratio",
+                    "shape": 7,
+                    "type": "FLOAT",
+                    "widget": {
+                        "name": "warmup_ratio"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "refresh_interval",
+                    "name": "refresh_interval",
+                    "shape": 7,
+                    "type": "INT",
+                    "widget": {
+                        "name": "refresh_interval"
+                    },
+                    "link": null
+                }
+            ],
+            "outputs": [
+                {
+                    "localized_name": "vq_tokens",
+                    "name": "vq_tokens",
+                    "type": "VQ_TOKENS",
+                    "links": [
+                        7
+                    ]
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "Generator_T2I"
+            },
+            "widgets_values": [
+                64,
+                4,
+                1,
+                true,
+                0.9,
+                0.3,
+                5
+            ]
+        },
+        {
+            "id": 2,
+            "type": "ImageTokens_T2I",
+            "pos": [
+                757.8296182672425,
+                244.3663887443332
+            ],
+            "size": [
+                270,
+                82
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+                {
+                    "localized_name": "height",
+                    "name": "height",
+                    "type": "INT",
+                    "widget": {
+                        "name": "height"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "width",
+                    "name": "width",
+                    "type": "INT",
+                    "widget": {
+                        "name": "width"
+                    },
+                    "link": null
+                }
+            ],
+            "outputs": [
+                {
+                    "localized_name": "image_tokens",
+                    "name": "image_tokens",
+                    "type": "LUMINA_IMAGETOKENS_T2I",
+                    "links": [
+                        5
+                    ]
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "ImageTokens_T2I"
+            },
+            "widgets_values": [
+                768,
+                1536
+            ]
+        },
+        {
+            "id": 8,
+            "type": "PromptBuilder",
+            "pos": [
+                756.0760064490024,
+                387.280487888861
+            ],
+            "size": [
+                289.87605739111996,
+                197.80895952393917
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+                {
+                    "localized_name": "tokenizer",
+                    "name": "tokenizer",
+                    "type": "LUMINA_TOKENIZER",
+                    "link": 11
+                },
+                {
+                    "localized_name": "prompt",
+                    "name": "prompt",
+                    "type": "STRING",
+                    "widget": {
+                        "name": "prompt"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "task",
+                    "name": "task",
+                    "type": "COMBO",
+                    "widget": {
+                        "name": "task"
+                    },
+                    "link": null
+                }
+            ],
+            "outputs": [
+                {
+                    "localized_name": "text_tokens",
+                    "name": "text_tokens",
+                    "type": "LUMINA_TEXTTOKENS",
+                    "links": [
+                        12
+                    ]
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "PromptBuilder"
+            },
+            "widgets_values": [
+                "A striking photograph of a glass of orange juice on a wooden kitchen table, capturing a playful moment. The orange juice splashes out of the glass and forms the word \"Smile\" in a whimsical, swirling script just above the glass. The background is softly blurred, revealing a cozy, homely kitchen with warm lighting and a sense of comfort.",
+                "t2i"
+            ]
+        },
+        {
+            "id": 6,
+            "type": "PreviewImage",
+            "pos": [
+                1427.6453246552076,
+                364.5284072304911
+            ],
+            "size": [
+                424.8417721665717,
+                258
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+                {
+                    "localized_name": "图像",
+                    "name": "images",
+                    "type": "IMAGE",
+                    "link": 8
+                }
+            ],
+            "outputs": [],
+            "properties": {
+                "cnr_id": "comfy-core",
+                "ver": "0.3.65",
+                "Node name for S&R": "PreviewImage"
+            },
+            "widgets_values": []
+        },
+        {
+            "id": 1,
+            "type": "LoadModel",
+            "pos": [
+                425.79479276650096,
+                320.2226361685712
+            ],
+            "size": [
+                270,
+                146
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+                {
+                    "localized_name": "checkpoint",
+                    "name": "checkpoint",
+                    "type": "STRING",
+                    "widget": {
+                        "name": "checkpoint"
+                    },
+                    "link": null
+                },
+                {
+                    "localized_name": "vae_ckpt",
+                    "name": "vae_ckpt",
+                    "type": "STRING",
+                    "widget": {
+                        "name": "vae_ckpt"
+                    },
+                    "link": null
+                }
+            ],
+            "outputs": [
+                {
+                    "localized_name": "tokenizer",
+                    "name": "tokenizer",
+                    "type": "LUMINA_TOKENIZER",
+                    "links": [
+                        11
+                    ]
+                },
+                {
+                    "localized_name": "model",
+                    "name": "model",
+                    "type": "LUMINA_MODEL",
+                    "links": [
+                        2
+                    ]
+                },
+                {
+                    "localized_name": "vqvae",
+                    "name": "vqvae",
+                    "type": "LUMINA_VQ",
+                    "links": [
+                        3
+                    ]
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "LoadModel"
+            },
+            "widgets_values": [
+                "models/lumina_dimoo",
+                "models/lumina_dimoo"
+            ]
+        }
+    ],
+    "links": [
+        [
+            2,
+            1,
+            1,
+            4,
+            0,
+            "LUMINA_MODEL"
+        ],
+        [
+            3,
+            1,
+            2,
+            5,
+            1,
+            "LUMINA_VQ"
+        ],
+        [
+            5,
+            2,
+            0,
+            4,
+            1,
+            "LUMINA_IMAGETOKENS_T2I"
+        ],
+        [
+            7,
+            4,
+            0,
+            5,
+            0,
+            "VQ_TOKENS"
+        ],
+        [
+            8,
+            5,
+            0,
+            6,
+            0,
+            "IMAGE"
+        ],
+        [
+            11,
+            1,
+            0,
+            8,
+            0,
+            "LUMINA_TOKENIZER"
+        ],
+        [
+            12,
+            8,
+            0,
+            4,
+            2,
+            "LUMINA_TEXTTOKENS"
+        ]
+    ],
+    "groups": [],
+    "config": {},
+    "extra": {
+        "ds": {
+            "scale": 0.7726712010964638,
+            "offset": [
+                -58.57901901469771,
+                36.66389758271313
+            ]
+        }
+    },
+    "version": 0.4
+}
